@@ -21,7 +21,6 @@ def create_tables():
     connection.commit()
     connection.close()
 
-
 def add_student(student):
     connection = connect_db()
     cursor = connection.cursor()
@@ -49,11 +48,8 @@ def get_students():
     """)
 
     students = cursor.fetchall()
-
     connection.close()
-
     return students
-
 
 def search_student(student_id):
     connection = connect_db()
@@ -66,8 +62,8 @@ def search_student(student_id):
     """, (student_id,))
 
     student = cursor.fetchone()
-
     connection.close()
-
     return student
+
+
 

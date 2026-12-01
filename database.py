@@ -1,17 +1,13 @@
 import sqlite3
 
-
 DATABASE_NAME = "data/students.db"
-
 
 def connect_db():
     return sqlite3.connect(DATABASE_NAME)
 
-
 def create_tables():
     connection = connect_db()
     cursor = connection.cursor()
-
     
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS students (
@@ -28,7 +24,6 @@ def create_tables():
 def add_student(student):
     connection = connect_db()
     cursor = connection.cursor()
-
     
     cursor.execute("""
         INSERT INTO students (student_id, name, email, major)
@@ -60,7 +55,7 @@ def search_student(student_id):
     connection = connect_db()
     cursor = connection.cursor()
 
-    
+
     cursor.execute("""
         SELECT student_id, name, email, major
         FROM students

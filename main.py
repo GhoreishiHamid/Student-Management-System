@@ -1,5 +1,6 @@
 from database import create_tables, add_student, get_students, search_student
 from student import Student
+
 def main():
     create_tables()
     while True:
@@ -21,11 +22,13 @@ def main():
             print("Add New Student")
             print()
 
+            
             student_id = int(input("Enter student ID: "))
             name = input("Enter student name: ")
             email = input("Enter student email: ")
             major = input("Enter student major: ")
 
+            
             student = Student(
                 student_id,
                 name,
@@ -43,8 +46,10 @@ def main():
             print("View Students")
             print()
 
+            
             students = get_students()
 
+            
             for student in students:
                 print(f"ID: {student[0]}")
                 print(f"Name: {student[1]}")
@@ -52,15 +57,19 @@ def main():
                 print(f"Major: {student[3]}")
                 print("-" * 30)
 
+        
         elif choice == "3":
             print()
             print("Search Student")
             print()
 
+            
             student_id = int(input("Enter student ID: "))
 
+            
             student = search_student(student_id)
 
+            
             if student:
                 print()
                 print(f"ID: {student[0]}")

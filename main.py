@@ -1,6 +1,7 @@
 from database import create_tables, add_student, get_students, search_student
 from student import Student
 
+
 def main():
     create_tables()
     while True:
@@ -15,13 +16,16 @@ def main():
         print("6. Exit")
         print()
 
+        
         choice = input("Enter your choice: ")
 
+        
         if choice == "1":
             print()
             print("Add New Student")
             print()
 
+            
             
             student_id = int(input("Enter student ID: "))
             name = input("Enter student name: ")
@@ -38,9 +42,11 @@ def main():
 
             add_student(student)
 
+            
             print()
             print("Student added successfully.")
 
+        
         elif choice == "2":
             print()
             print("View Students")
@@ -82,9 +88,11 @@ def main():
         elif choice == "4":
             print("Update Student selected.")
 
+        
         elif choice == "5":
             print("Delete Student selected.")
 
+        
         elif choice == "6":
             print("Goodbye!")
             break
